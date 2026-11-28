@@ -75,7 +75,8 @@ The app receives the real host home path (for example `/home/alice`). It does **
 | `~/ComfyUI-Installs` | Default ComfyUI installation location; existing installs remain at their original path. |
 | `~/ComfyUI-Shared` | Optional shared models/assets folder. |
 | `~/.local/share/comfy-desktop-sandbox` | Persistent app-specific config/data/cache/state used by this package and earlier revisions. Any older `ComfyUI-Installs` directory stored inside this legacy folder remains accessible here. |
-| `~/.config/Comfy Desktop` | Existing upstream production config, when present. |
+| `~/.config/Comfy Desktop` | Existing upstream Electron user-data config, when present. |
+| `~/.config/comfyui-desktop-2` | Existing upstream app settings and onboarding state (`settings.json`, `first-launch-completed`), when present. |
 
 ### Read-only paths
 

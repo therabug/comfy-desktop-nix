@@ -21,6 +21,7 @@
     {path = "ComfyUI-Shared";                    access = "rw"; required = true;}
     {path = ".local/share/comfy-desktop-sandbox"; access = "rw"; required = true;}
     {path = ".config/Comfy Desktop";             access = "rw"; required = false;}
+    {path = ".config/comfyui-desktop-2";         access = "rw"; required = false;}
     {path = "Downloads";                         access = "ro"; required = false;}
     {path = "Documents";                         access = "ro"; required = false;}
     {path = "Pictures";                          access = "ro"; required = false;}
@@ -179,9 +180,12 @@
       "$APP_DATA/state"
 
     # Use whichever config location was set up first.
-    if [[ -d "$APP_DATA/config/Comfy Desktop" ]]; then
+    if [[ -d "$APP_DATA/config/Comfy Desktop" || -d "$APP_DATA/config/comfyui-desktop-2" ]]; then
       export XDG_CONFIG_HOME="$APP_DATA/config"
-    elif [[ -d "$HOME/.config/Comfy Desktop" ]]; then
+    elif [[ -d "$HOME/.config/Comfy Desktop" || -d "$HOME/.config/comfyui-desktop-2" ]]; then
+      ${pkgs.coreutils}/bin/mkdir -p \
+        "$HOME/.config/Comfy Desktop" \
+        "$HOME/.config/comfyui-desktop-2"
       export XDG_CONFIG_HOME="$HOME/.config"
     else
       export XDG_CONFIG_HOME="$APP_DATA/config"
