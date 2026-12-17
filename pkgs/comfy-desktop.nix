@@ -5,8 +5,8 @@
   version = "1.2.2";
 
   src = pkgs.fetchurl {
-    url = "https://dl.todesktop.com/241130tqe9q3y/linux/appimage";
-    hash = "sha256-D7e+JDfMF2yZQpQa/tv+xOcxRA9+anQYvTOxc9GpE18=";
+    url = "https://dl.todesktop.com/241130tqe9q3y/linux/appimage/x64";
+    hash = "sha256-AElst6GQ0XJ4nkNRmpHbrZGqgRHIFCfk5TWLUNM1Dtw=";
   };
 
   appimageContents = pkgs.appimageTools.extract {
@@ -17,14 +17,46 @@
   # with a tmpfs, each entry is bind-mounted at its original absolute path so
   # the app sees the real $HOME and real file paths.
   homeMounts = [
-    {path = "ComfyUI-Installs";                  access = "rw"; required = true;}
-    {path = "ComfyUI-Shared";                    access = "rw"; required = true;}
-    {path = ".local/share/comfy-desktop-sandbox"; access = "rw"; required = true;}
-    {path = ".config/Comfy Desktop";             access = "rw"; required = false;}
-    {path = ".config/comfyui-desktop-2";         access = "rw"; required = false;}
-    {path = "Downloads";                         access = "ro"; required = false;}
-    {path = "Documents";                         access = "ro"; required = false;}
-    {path = "Pictures";                          access = "ro"; required = false;}
+    {
+      path = "ComfyUI-Installs";
+      access = "rw";
+      required = true;
+    }
+    {
+      path = "ComfyUI-Shared";
+      access = "rw";
+      required = true;
+    }
+    {
+      path = ".local/share/comfy-desktop-sandbox";
+      access = "rw";
+      required = true;
+    }
+    {
+      path = ".config/Comfy Desktop";
+      access = "rw";
+      required = false;
+    }
+    {
+      path = ".config/comfyui-desktop-2";
+      access = "rw";
+      required = false;
+    }
+    {
+      path = "Downloads";
+      access = "ro";
+      required = false;
+    }
+    {
+      path = "Documents";
+      access = "ro";
+      required = false;
+    }
+    {
+      path = "Pictures";
+      access = "ro";
+      required = false;
+    }
   ];
 
   # Pick the correct bwrap bind flag for a mount entry.
@@ -62,7 +94,8 @@
     ++ lib.concatMap (entry: [
       ''--dir "$HOME/${entry.path}"''
       ''${bindFlagFor entry} "$HOME/${entry.path}" "$HOME/${entry.path}"''
-    ]) homeMounts
+    ])
+    homeMounts
     # 3. Working directory and environment
     ++ [
       ''--chdir "$HOME"''
